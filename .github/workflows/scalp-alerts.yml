@@ -1,0 +1,52 @@
+name: Scalping alerts
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"     # backup timer; cron-job.org is the reliable trigger
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scalp-alerts
+  cancel-in-progress: false
+
+jobs:
+  check-signals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Check for scalping setups and send Telegram alerts
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scalp_alerts.py
+
+      - name: Save state and signal log
+        if: always()
+        run: |
+          git config user.name "scalp-alerts-bot"
+          git config user.email "scalp-alerts-bot@users.noreply.github.com"
+          for f in scalp_state.json scalp_signals_log.csv; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --cached --quiet && exit 0
+          git commit -m "Update alert state"
+          # Another commit (e.g. you editing a file) may have landed during this run: rebase and retry
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; echo "Rebase failed; state will be rebuilt next run"; exit 0; }
+          done
+          echo "Push failed after 3 attempts; state will be rebuilt next run"
