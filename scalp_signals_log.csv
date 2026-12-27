@@ -9,3 +9,4 @@ time_ist,asset,event,details
 26 Dec 20:50 IST,BTCUSD,EXIT,"EXIT BTCUSD scalp LONG | Closed at 49,383.88 by 1:1.5 target. | Result: +1.25R (before costs)"
 26 Dec 20:50 IST,BTCUSD,PARTIAL,"TP1 1:1 HIT BTCUSD scalp at 49,357.00 | Close half (+0.5R banked). | Rest: target 1:1.5 49,383.88 or exit on a 5m close back through EMA21. Stop stays 49,249.48."
 27 Dec 18:40 IST,BTCUSD,SIGNAL,"BUY BTCUSD (5m scalp) | Entry 49,814.73 (on this candle's close) | SL 49,731.13 | TP1 1:1 49,898.33 (close half) | TP2 1:1.5 49,940.13, or trail the rest below the 5m EMA21 | Time stop: 27 Dec 19:40 IST | Why: 4H bullish; 15m pullback held at VWAP; RSI reset 52; 5m engulfing. | Check: no CPI/FOMC/NFP within 15 min, normal spread. Risk 0.25-0.5%."
+27 Dec 19:05 IST,BTCUSD,EXIT,"EXIT BTCUSD scalp LONG | Closed at 49,731.13 by stop loss. | Result: -1.00R (before costs)"
