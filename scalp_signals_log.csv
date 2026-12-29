@@ -33,3 +33,4 @@ time_ist,asset,event,details
 28 Dec 18:50 IST,BTCUSD,EXIT,"EXIT BTCUSD scalp SHORT | Closed at 48,331.88 by stop loss. | Result: -1.00R (before costs)"
 28 Dec 19:05 IST,XAGUSD,EXIT,EXIT XAGUSD scalp SHORT | Closed at 41.84 by 60-minute time stop. | Result: -0.06R (before costs) |  | Spot XAGUSD equivalent (futures +0.19 vs spot): | Closed at 41.65
 29 Dec 20:45 IST,BTCUSD,SIGNAL,"SELL BTCUSD (5m scalp) | Entry 48,138.59 (on this candle's close) | SL 48,434.24 | TP1 1:1 47,842.94 (close half) | TP2 1:1.5 47,695.12, or trail the rest below the 5m EMA21 | Time stop: 29 Dec 21:45 IST | Why: 4H bearish; 15m pullback held at 1H EMA21; RSI reset 47; 5m break of minor swing. | Check: no CPI/FOMC/NFP within 15 min, normal spread. Risk 0.25-0.5%."
+29 Dec 21:45 IST,BTCUSD,EXIT,"EXIT BTCUSD scalp SHORT | Closed at 47,968.07 by 60-minute time stop. | Result: +0.59R (before costs)"
